@@ -1,0 +1,880 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@400;500;600;700;800&display=swap');
+
+
+:root {
+  --font-heading: 'Outfit', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --transition-normal: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-fast: all 0.15s ease;
+
+
+  --color-new: 210, 100%, 55%;
+  /* Neon Blue (H, S, L) */
+  --color-proc: 35, 100%, 55%;
+  /* Amber Orange (H, S, L) */
+  --color-comp: 142, 70%, 45%;
+  /* Emerald Green (H, S, L) */
+
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 16px;
+  --spacing-lg: 24px;
+  --spacing-xl: 32px;
+}
+
+/* DARK MODE VARIABLE DEFINITIONS (Default Theme) */
+body.dark-mode {
+  --bg-primary: #0b0f19;
+  /* Deep interstellar blue-black */
+  --bg-secondary: rgba(17, 24, 39, 0.7);
+  /* Sleek glassmorphic slate blue */
+  --bg-tertiary: #1f2937;
+  /* Dark panel grey */
+  --text-primary: #f8fafc;
+  /* Clean off-white */
+  --text-secondary: #94a3b8;
+  /* Slate grey for subtext */
+  --border-color: rgba(255, 255, 255, 0.08);
+  /* Subtle hairline border */
+  --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+  --card-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+  --card-bg: rgba(30, 41, 59, 0.6);
+  /* Rich blue-grey for cards */
+  --input-bg: #1e293b;
+  --btn-bg: #3b82f6;
+  --btn-hover: #2563eb;
+}
+
+/* LIGHT MODE VARIABLE DEFINITIONS */
+body.light-mode {
+  --bg-primary: #f1f5f9;
+  /* Light morning sky grey */
+  --bg-secondary: rgba(255, 255, 255, 0.8);
+  /* Pure white glassmorphic base */
+  --bg-tertiary: #e2e8f0;
+  /* Soft grey boundaries */
+  --text-primary: #0f172a;
+  /* Midnight black */
+  --text-secondary: #64748b;
+  /* Soft grey for body text */
+  --border-color: rgba(0, 0, 0, 0.08);
+  /* Soft line boundaries */
+  --glass-shadow: 0 8px 32px 0 rgba(148, 163, 184, 0.15);
+  --card-shadow: 0 4px 15px rgba(148, 163, 184, 0.1);
+  --card-bg: #ffffff;
+  /* Pure white card backgrounds */
+  --input-bg: #f8fafc;
+  --btn-bg: #2563eb;
+  --btn-hover: #1d4ed8;
+}
+
+/* 
+==========================================================================
+   BASE RESET STYLES
+========================================================================== */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  min-height: 100vh;
+  line-height: 1.5;
+  transition: background-color 0.5s ease, color 0.3s ease;
+  overflow-x: hidden;
+}
+
+/* Customized Premium Scrollbar Styling */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--bg-tertiary);
+  border-radius: 999px;
+  border: 2px solid var(--bg-primary);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-secondary);
+}
+
+/* 
+==========================================================================
+   LAYOUT CONTAINER
+========================================================================== */
+.app-container {
+  max-width: 1300px;
+  margin: 0 auto;
+  padding: var(--spacing-xl) var(--spacing-md);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xl);
+}
+
+/* 
+==========================================================================
+   HEADER COMPONENT STYLING
+========================================================================== */
+.premium-header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-lg);
+  background: var(--bg-secondary);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--border-color);
+  border-radius: 24px;
+  padding: var(--spacing-xl);
+  box-shadow: var(--glass-shadow);
+  transition: var(--transition-normal);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Dynamic ambient glow behind header in dark mode */
+body.dark-mode .premium-header::before {
+  content: '';
+  position: absolute;
+  top: -80px;
+  right: -80px;
+  width: 250px;
+  height: 250px;
+  background: radial-gradient(circle, rgba(59, 130, 246, 0.15) 0%, transparent 70%);
+  z-index: 0;
+  pointer-events: none;
+}
+
+.header-top-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--spacing-md);
+  z-index: 1;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+}
+
+/* Premium Rounded Logo Container with Glow */
+.brand-logo-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0.15) 0%, rgba(29, 78, 216, 0.25) 100%);
+  border: 1px solid rgba(59, 130, 246, 0.3);
+  border-radius: 16px;
+  box-shadow: 0 8px 16px rgba(59, 130, 246, 0.15);
+  transition: var(--transition-normal);
+}
+
+body.light-mode .brand-logo-container {
+  background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+  border-color: #bfdbfe;
+}
+
+.brand-logo-svg {
+  width: 26px;
+  height: 26px;
+  color: #3b82f6;
+}
+
+.logo-circle-glow {
+  opacity: 0.15;
+  stroke: #3b82f6;
+  fill: rgba(59, 130, 246, 0.1);
+}
+
+.logo-check-mark {
+  stroke-dasharray: 20;
+  stroke-dashoffset: 0;
+  animation: drawCheck 2.5s ease-in-out infinite alternate;
+}
+
+@keyframes drawCheck {
+  0% {
+    stroke-dashoffset: 20;
+  }
+
+  30%,
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+.brand:hover .brand-logo-container {
+  transform: rotate(5deg) scale(1.05);
+  box-shadow: 0 10px 20px rgba(59, 130, 246, 0.25);
+  border-color: rgba(59, 130, 246, 0.5);
+}
+
+.brand-text h1 {
+  font-family: var(--font-heading);
+  font-size: 2.2rem;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.8px;
+  background: linear-gradient(135deg, #60a5fa 0%, #3b82f6 50%, #2563eb 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.brand-text p {
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  font-weight: 500;
+  margin-top: 4px;
+}
+
+/* Premium OS-Style Sliding Switch Wrapper */
+.theme-switcher-wrapper {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  background: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  padding: 6px 12px;
+  border-radius: 999px;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.05);
+  transition: var(--transition-normal);
+}
+
+.theme-icons {
+  display: flex;
+  gap: 6px;
+  font-size: 0.95rem;
+}
+
+.theme-icon {
+  opacity: 0.35;
+  transition: var(--transition-fast);
+  transform: scale(0.85);
+}
+
+.theme-icon.active {
+  opacity: 1;
+  transform: scale(1.05);
+}
+
+/* Sliding Switch Button track */
+.theme-slider-btn {
+  position: relative;
+  width: 44px;
+  height: 24px;
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border-color);
+  border-radius: 999px;
+  cursor: pointer;
+  outline: none;
+  transition: var(--transition-normal);
+}
+
+.theme-slider-btn.dark-active {
+  background: #3b82f6;
+  border-color: rgba(59, 130, 246, 0.2);
+}
+
+/* Slide Thumb Indicator */
+.theme-slider-thumb {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+  transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.theme-slider-btn.dark-active .theme-slider-thumb {
+  transform: translateX(20px);
+}
+
+.theme-switcher-wrapper:hover {
+  border-color: rgba(59, 130, 246, 0.3);
+}
+
+/* Modern Premium Input Row */
+.task-input-form {
+  width: 100%;
+  z-index: 1;
+}
+
+.input-group-premium {
+  display: flex;
+  align-items: center;
+  background: var(--input-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  padding: 6px 6px 6px 16px;
+  gap: var(--spacing-sm);
+  transition: var(--transition-normal);
+  box-shadow: var(--card-shadow);
+}
+
+.input-icon-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-secondary);
+  opacity: 0.6;
+}
+
+.input-inline-icon {
+  width: 20px;
+  height: 20px;
+}
+
+.task-input-premium {
+  flex: 1;
+  background: transparent;
+  border: none;
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 500;
+  padding: 10px 0;
+  outline: none;
+}
+
+.task-input-premium::placeholder {
+  color: var(--text-secondary);
+  opacity: 0.7;
+}
+
+/* Beautiful Animated Submit Button */
+.add-task-btn-premium {
+  background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+  color: #ffffff;
+  border: none;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.95rem;
+  padding: 12px 24px;
+  border-radius: 12px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  transition: var(--transition-normal);
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+}
+
+.btn-arrow-icon {
+  width: 16px;
+  height: 16px;
+  transition: transform 0.2s ease;
+}
+
+/* Input group focus behaviors */
+.input-group-premium:focus-within {
+  border-color: rgba(59, 130, 246, 0.5);
+  box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.15), var(--card-shadow);
+  background: var(--bg-primary);
+}
+
+.input-group-premium:focus-within .input-icon-wrapper {
+  color: #3b82f6;
+  opacity: 1;
+}
+
+.add-task-btn-premium:hover {
+  background: linear-gradient(135deg, #2563eb 0%, #1e40af 100%);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(59, 130, 246, 0.45);
+}
+
+.add-task-btn-premium:hover .btn-arrow-icon {
+  transform: translateX(3px);
+}
+
+.add-task-btn-premium:active {
+  transform: translateY(0);
+}
+
+
+/* 
+==========================================================================
+   ANALYTICAL DASHBOARD STATISTICS
+========================================================================== */
+.dashboard-stats {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  padding: var(--spacing-md) var(--spacing-lg);
+  box-shadow: var(--card-shadow);
+  gap: var(--spacing-md);
+  transition: var(--transition-normal);
+}
+
+.stat-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+  flex: 1;
+  min-width: 250px;
+}
+
+.stat-label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.stat-progress-container {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+}
+
+.progress-bar-bg {
+  flex: 1;
+  background: var(--bg-tertiary);
+  height: 10px;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #3b82f6, #10b981);
+  border-radius: 999px;
+  transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.stat-percentage {
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+.stat-details {
+  display: flex;
+  gap: var(--spacing-lg);
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+.stat-details strong {
+  color: var(--text-primary);
+  font-size: 1rem;
+}
+
+/* 
+==========================================================================
+   KANBAN BOARD GRID STRUCTURE
+========================================================================== */
+.kanban-board {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--spacing-lg);
+  align-items: start;
+}
+
+/* 
+==========================================================================
+   COLUMN COMPONENT STYLING
+========================================================================== */
+.kanban-column {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: 20px;
+  padding: var(--spacing-lg);
+  box-shadow: var(--glass-shadow);
+  transition: var(--transition-normal);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+  min-height: 550px;
+}
+
+/* Visual highlights when user drags a card over a column drop target */
+.kanban-column.drag-over {
+  background: rgba(255, 255, 255, 0.03);
+  border-style: dashed;
+  transform: scale(1.01);
+}
+
+body.light-mode .kanban-column.drag-over {
+  background: rgba(0, 0, 0, 0.02);
+}
+
+/* Individual Column Color Themes */
+/* Column 1: New Tasks (Blue Accent) */
+.kanban-column.column-new {
+  border-top: 5px solid hsl(var(--color-new));
+}
+
+.kanban-column.column-new.drag-over {
+  border-color: hsl(var(--color-new));
+  box-shadow: 0 0 15px rgba(59, 130, 246, 0.15);
+}
+
+.kanban-column.column-new .task-count-badge {
+  background: rgba(59, 130, 246, 0.15);
+  color: #3b82f6;
+}
+
+/* Column 2: Processing Tasks (Orange Accent) */
+.kanban-column.column-processing {
+  border-top: 5px solid hsl(var(--color-proc));
+}
+
+.kanban-column.column-processing.drag-over {
+  border-color: hsl(var(--color-proc));
+  box-shadow: 0 0 15px rgba(245, 158, 11, 0.15);
+}
+
+.kanban-column.column-processing .task-count-badge {
+  background: rgba(245, 158, 11, 0.15);
+  color: #f59e0b;
+}
+
+/* Column 3: Completed Tasks (Green Accent) */
+.kanban-column.column-completed {
+  border-top: 5px solid hsl(var(--color-comp));
+}
+
+.kanban-column.column-completed.drag-over {
+  border-color: hsl(var(--color-comp));
+  box-shadow: 0 0 15px rgba(16, 185, 129, 0.15);
+}
+
+.kanban-column.column-completed .task-count-badge {
+  background: rgba(16, 185, 129, 0.15);
+  color: #10b981;
+}
+
+/* Header inside a Column */
+.column-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: var(--spacing-sm);
+  margin-bottom: var(--spacing-xs);
+}
+
+.column-title {
+  font-family: var(--font-heading);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.task-count-badge {
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+  min-width: 25px;
+  text-align: center;
+}
+
+/* Cards Area */
+.column-cards-container {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+  flex: 1;
+  overflow-y: auto;
+  max-height: 600px;
+  padding: var(--spacing-xs);
+}
+
+/* 
+==========================================================================
+   TASK CARD COMPONENT STYLING
+========================================================================== */
+.task-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: var(--spacing-md);
+  box-shadow: var(--card-shadow);
+  cursor: grab;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+  transition: transform 0.2s cubic-bezier(0.25, 0.8, 0.25, 1),
+    box-shadow 0.2s cubic-bezier(0.25, 0.8, 0.25, 1),
+    opacity 0.2s ease,
+    border-color 0.2s ease;
+  user-select: none;
+}
+
+/* Drag Grab cursor styles */
+.task-card:active {
+  cursor: grabbing;
+}
+
+/* Visual cue when a task card is selected and actively dragged */
+.task-card.dragging {
+  opacity: 0.35;
+  border: 2px dashed var(--text-secondary);
+  background: var(--bg-tertiary);
+  transform: scale(0.96);
+}
+
+/* Card Hover animation: lift-up & neon shadow */
+.task-card:hover:not(.dragging) {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+  border-color: rgba(255, 255, 255, 0.15);
+}
+
+body.light-mode .task-card:hover:not(.dragging) {
+  box-shadow: 0 8px 20px rgba(148, 163, 184, 0.15);
+  border-color: rgba(0, 0, 0, 0.12);
+}
+
+/* Drag indicator handle icons */
+.card-drag-handle {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  color: var(--text-secondary);
+  opacity: 0.3;
+  transition: var(--transition-fast);
+}
+
+.task-card:hover .card-drag-handle {
+  opacity: 0.8;
+}
+
+/* Card main text area */
+.card-body {
+  width: 100%;
+  padding-right: 20px;
+  /* Offset for the absolute drag handle */
+}
+
+.task-text {
+  font-size: 0.95rem;
+  font-weight: 500;
+  line-height: 1.45;
+  color: var(--text-primary);
+  cursor: text;
+  word-break: break-word;
+}
+
+/* Card edit text input */
+.card-edit-input {
+  width: 100%;
+  background: var(--input-bg);
+  border: 1px solid var(--btn-bg);
+  color: var(--text-primary);
+  border-radius: 8px;
+  padding: 8px 10px;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.25);
+}
+
+/* Action buttons on Card */
+.card-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--spacing-sm);
+  border-top: 1px solid var(--border-color);
+  padding-top: var(--spacing-sm);
+  opacity: 0;
+  transition: var(--transition-normal);
+}
+
+/* Show buttons when card is hovered */
+.task-card:hover .card-actions {
+  opacity: 1;
+}
+
+.card-actions button {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 6px;
+  font-size: 0.95rem;
+  border-radius: 6px;
+  transition: var(--transition-fast);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.card-actions button:hover {
+  background: var(--bg-tertiary);
+  transform: scale(1.1);
+}
+
+/* 
+==========================================================================
+   EMPTY STATE STYLING
+========================================================================== */
+.column-empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--spacing-xl) var(--spacing-md);
+  border: 2px dashed var(--border-color);
+  border-radius: 12px;
+  text-align: center;
+  color: var(--text-secondary);
+  gap: var(--spacing-xs);
+  min-height: 150px;
+  margin: auto 0;
+}
+
+.empty-icon {
+  font-size: 2rem;
+  opacity: 0.6;
+  animation: bounce 2s infinite ease-in-out;
+}
+
+.column-empty-state p {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.column-empty-state span {
+  font-size: 0.75rem;
+  opacity: 0.8;
+  max-width: 180px;
+  line-height: 1.35;
+}
+
+/* Subtle idle bounce for the empty status icons */
+@keyframes bounce {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+/* 
+==========================================================================
+   DECORATIVE FOOTER STYLING
+========================================================================== */
+.app-footer {
+  text-align: center;
+  padding: var(--spacing-md) 0;
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+  border-top: 1px solid var(--border-color);
+  margin-top: auto;
+}
+
+/* 
+==========================================================================
+   RESPONSIVE DESIGN (MEDIA QUERIES)
+   Ensures the board handles smaller viewport sizes beautifully.
+========================================================================== */
+
+/* Tablet landscape / Small Desktop */
+@media (max-width: 1024px) {
+  .kanban-board {
+    gap: var(--spacing-md);
+  }
+
+  .kanban-column {
+    padding: var(--spacing-md);
+    min-height: 480px;
+  }
+}
+
+/* Tablet portrait & below */
+@media (max-width: 768px) {
+  .app-container {
+    padding: var(--spacing-md) var(--spacing-sm);
+  }
+
+  .brand-text h1 {
+    font-size: 1.75rem;
+  }
+
+  .kanban-board {
+    grid-template-columns: 1fr;
+    /* Stacks column panels vertically */
+    gap: var(--spacing-lg);
+  }
+
+  .kanban-column {
+    min-height: auto;
+    /* Columns contract vertically to fit content */
+  }
+
+  .column-empty-state {
+    min-height: 100px;
+  }
+
+  .card-actions {
+    opacity: 1;
+    /* Always show action buttons on mobile since hover is unavailable */
+  }
+}
+
+/* Mobile Portrait */
+@media (max-width: 480px) {
+  .header-top-bar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .theme-toggle-btn {
+    width: 100%;
+    text-align: center;
+  }
+
+  .input-group {
+    flex-direction: column;
+  }
+
+  .add-task-btn {
+    padding: 14px;
+    justify-content: center;
+  }
+
+  .dashboard-stats {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .stat-card {
+    min-width: 100%;
+  }
+
+  .stat-details {
+    width: 100%;
+    justify-content: space-between;
+  }
+}
